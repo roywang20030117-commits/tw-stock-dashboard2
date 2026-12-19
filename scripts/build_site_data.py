@@ -559,9 +559,17 @@ def fetch_twse_market(date_str: str) -> list[dict]:
             vol_lots = clean_int(r_item[2]) // 1000
             close_val = clean_float(r_item[8])
             chg_html = str(r_item[9])
-            chg_pct = clean_float(r_item[10])
-            if "color:green" in chg_html and chg_pct > 0:
-                chg_pct = -chg_pct
+            # r_item[10] 是「漲跌價差」(元)，需換算回昨收才能計算真正的漲跌幅 (%)
+            chg_diff = abs(clean_float(r_item[10]))
+            sign_text = re.sub(r"<[^>]+>", "", chg_html).strip()
+            if "color:green" in chg_html or sign_text == "-":
+                chg_diff = -chg_diff
+            elif "color:red" in chg_html or sign_text == "+":
+                chg_diff = chg_diff
+            else:
+                chg_diff = 0.0
+            prev_close = close_val - chg_diff
+            chg_pct = (chg_diff / prev_close * 100) if prev_close > 0 else 0.0
             if close_val > 0 and vol_lots > 0:
                 stocks.append({
                     "stock_id": sid,
