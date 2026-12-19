@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台股籌碼戰情室</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/style.css?v=4">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header class="glass-panel">
+            <div class="header-content">
+                <div>
+                    <h1>台股籌碼戰情室</h1>
+                    <p class="subtitle">三大法人合買排行榜追蹤系統</p>
+                </div>
+                <div class="actions">
+                    <button id="update-btn" class="primary-btn">
+                        <span class="btn-icon">↻</span> 最新資料更新
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="dashboard-stats glass-panel">
+                <div class="stat-card">
+                    <h3 class="stat-title">資料日期 (最新)</h3>
+                    <div class="stat-value" id="current-date">載入中...</div>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-title">符合條件標的</h3>
+                    <div class="stat-value" id="stock-count">-</div>
+                </div>
+            </section>
+
+            <section class="period-controls glass-panel">
+                <div class="control-row">
+                    <span class="control-label">籌碼方向：</span>
+                    <div class="button-group">
+                        <button class="mode-btn active" data-mode="buy">🔥 看多 (合買)</button>
+                        <button class="mode-btn" data-mode="sell">📉 看空 (同賣)</button>
+                    </div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">分析區間：</span>
+                    <div class="button-group">
+                        <button class="period-btn active" data-period="1">單日排榜</button>
+                        <button class="period-btn" data-period="3">近 3 天</button>
+                        <button class="period-btn" data-period="5">近 1 週 (5天)</button>
+                        <button class="period-btn" data-period="10">近 2 週 (10天)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-container glass-panel">
+                <div class="table-header">
+                    <h2 id="table-title">單日合買排行榜 🏆</h2>
+                    <div id="loading-indicator" class="loading hidden">🔄 處理中...</div>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table id="rankings-table">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>股票名稱 (代號)</th>
+                                <th>分類族群</th>
+                                <th>外資買超 (張)</th>
+                                <th>投信買超 (張)</th>
+                                <th>自營商買超 (張)</th>
+                                <th class="highlight-col">三大法人總計 (張)</th>
+                                <th class="margin-col">融資增減 (張)</th>
+                                <th class="margin-col">融資餘額 (張)</th>
+                                <th class="short-col">融券增減 (張)</th>
+                                <th class="short-col">融券餘額 (張)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Data will be populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/assets/main.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台股戰情室｜籌碼 · 族群 · 高周轉率</title>
+    <meta name="description" content="台股三大法人合買同賣排行、族群分類名單瀏覽、高周轉率與成交量暴增靜態戰情室">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="background-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="glass-panel site-header">
+            <div class="header-main">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">📈</div>
+                    <div>
+                        <h1>台股戰情室</h1>
+                        <p class="subtitle">三大法人籌碼 · 族群分類名單 · 高周轉率 &amp; 量能暴增</p>
+                    </div>
+                </div>
+                <div class="status-pills">
+                    <div class="status-pill" title="三大法人籌碼資料日期">
+                        <span class="dot dot-blue"></span>
+                        <span>籌碼：<strong id="header-chip-date">載入中</strong></span>
+                    </div>
+                    <div class="status-pill" title="高周轉率行情資料日期">
+                        <span class="dot dot-amber"></span>
+                        <span>量能：<strong id="header-to-date">載入中</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs -->
+            <nav class="main-nav" role="tablist" aria-label="主要功能分頁">
+                <button class="nav-tab active" data-tab="chips" role="tab" aria-selected="true">
+                    <span>🏆</span> 三大法人籌碼
+                </button>
+                <button class="nav-tab" data-tab="groups" role="tab" aria-selected="false">
+                    <span>🗂️</span> 族群分類瀏覽
+                </button>
+                <button class="nav-tab" data-tab="turnover" role="tab" aria-selected="false">
+                    <span>🔥</span> 高周轉 &amp; 量能暴增
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- ==================== TAB 1: 三大法人籌碼 ==================== -->
+            <section id="tab-chips" class="tab-panel active" role="tabpanel">
+                <div class="stats-grid">
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">資料基準日</span>
+                        <div class="stat-value" id="chips-date">-</div>
+                        <span class="stat-sub" id="chips-range-text">單日統計</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">符合條件檔數</span>
+                        <div class="stat-value" id="chips-count">-</div>
+                        <span class="stat-sub" id="chips-shown-text">顯示前 80 檔</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label" id="chips-top-label">合買冠軍</span>
+                        <div class="stat-value stat-name" id="chips-top-name">-</div>
+                        <span class="stat-sub" id="chips-top-val">-</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">上榜最多族群</span>
+                        <div class="stat-value stat-name" id="chips-top-cat">-</div>
+                        <span class="stat-sub" id="chips-top-cat-count">-</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel controls-panel">
+                    <div class="control-row">
+                        <span class="control-label">籌碼方向</span>
+                        <div class="button-group">
+                            <button class="mode-btn active" data-mode="buy">🔥 看多（合買）</button>
+                            <button class="mode-btn" data-mode="sell">📉 看空（同賣）</button>
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <span class="control-label">分析區間</span>
+                        <div class="button-group">
+                            <button class="period-btn active" data-period="1">單日</button>
+                            <button class="period-btn" data-period="3">近 3 日</button>
+                            <button class="period-btn" data-period="5">近 5 日</button>
+                            <button class="period-btn" data-period="10">近 10 日</button>
+                        </div>
+                    </div>
+                    <div class="control-row filter-row">
+                        <input type="search" id="chips-search" class="text-input" placeholder="搜尋股票代號或名稱（例如 2330、台積電）...">
+                        <select id="chips-category-filter" class="select-input">
+                            <option value="">全部產業／族群</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category Heatmap Bars -->
+                <div class="glass-panel heat-panel" id="chips-heat-panel">
+                    <div class="panel-header-sm">
+                        <h3>📊 榜單族群分布（前 8 名）</h3>
+                        <span class="hint-text">點選族群條可快速篩選</span>
+                    </div>
+                    <div class="heat-bars" id="chips-heat-bars"></div>
+                </div>
+
+                <!-- Rankings Table -->
+                <div class="glass-panel table-panel">
+                    <div class="table-header">
+                        <h2 id="chips-table-title">單日合買排行榜 🏆</h2>
+                        <span class="hint-text">單位：張 · 點表頭可排序 · 點股票名稱看走勢</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="chips-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-rank">排名</th>
+                                    <th data-sort="stock_id" class="sortable">股票 (代號)</th>
+                                    <th data-sort="category" class="sortable">分類族群</th>
+                                    <th data-sort="foreign_buy" class="sortable num">外資買超</th>
+                                    <th data-sort="trust_buy" class="sortable num">投信買超</th>
+                                    <th data-sort="dealer_buy" class="sortable num">自營商買超</th>
+                                    <th data-sort="total_buy" class="sortable num highlight-col">三大法人合計</th>
+                                    <th data-sort="margin_diff" class="sortable num">融資增減</th>
+                                    <th data-sort="margin_balance" class="sortable num">融資餘額</th>
+                                    <th data-sort="short_diff" class="sortable num">融券增減</th>
+                                    <th data-sort="short_balance" class="sortable num">融券餘額</th>
+                                </tr>
+                            </thead>
+                            <tbody id="chips-table-body">
+                                <tr><td colspan="11" class="empty-cell">資料載入中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: 族群分類瀏覽 ==================== -->
+            <section id="tab-groups" class="tab-panel" role="tabpanel">
+                <div class="stats-grid stats-grid-3">
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">收錄族群數</span>
+                        <div class="stat-value" id="groups-total-groups">-</div>
+                        <span class="stat-sub">涵蓋概念股 / 自訂 / 官方產業</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">收錄上市櫃個股</span>
+                        <div class="stat-value" id="groups-total-stocks">-</div>
+                        <span class="stat-sub">上市 + 上櫃完整名單</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">目前檢視</span>
+                        <div class="stat-value stat-name" id="groups-active-name">全部個股</div>
+                        <span class="stat-sub" id="groups-active-count">-</span>
+                    </div>
+                </div>
+
+                <div class="groups-layout">
+                    <!-- Left Sidebar: Group List -->
+                    <aside class="glass-panel groups-sidebar">
+                        <div class="sidebar-top">
+                            <input type="search" id="group-search" class="text-input" placeholder="搜尋族群名稱...">
+                            <div class="type-pills" id="group-type-pills">
+                                <button class="pill-btn active" data-type="all">全部</button>
+                                <button class="pill-btn" data-type="concept">概念</button>
+                                <button class="pill-btn" data-type="custom">自訂</button>
+                                <button class="pill-btn" data-type="official">產業</button>
+                            </div>
+                        </div>
+                        <div class="group-list" id="group-list">
+                            <div class="empty-cell">載入族群中...</div>
+                        </div>
+                    </aside>
+
+                    <!-- Right Content: Stock Table -->
+                    <div class="glass-panel groups-content">
+                        <div class="groups-content-header">
+                            <div>
+                                <h2 id="selected-group-title">請選擇左側族群或直接搜尋個股</h2>
+                                <p class="hint-text" id="selected-group-meta">顯示上市櫃代號、產業與最新一日三大法人買賣超</p>
+                            </div>
+                            <div class="inline-filters">
+                                <input type="search" id="stock-search" class="text-input" placeholder="搜尋個股代號／名稱...">
+                                <select id="stock-market-filter" class="select-input">
+                                    <option value="">全部市場</option>
+                                    <option value="上市">上市</option>
+                                    <option value="上櫃">上櫃</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="groups-table">
+                                <thead>
+                                    <tr>
+                                        <th>股票 (代號)</th>
+                                        <th>市場</th>
+                                        <th>產業</th>
+                                        <th>所屬族群</th>
+                                        <th class="num">外資 (張)</th>
+                                        <th class="num">投信 (張)</th>
+                                        <th class="num">自營 (張)</th>
+                                        <th class="num highlight-col">三大合計</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="groups-table-body">
+                                    <tr><td colspan="8" class="empty-cell">資料載入中...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: 高周轉率 & 量能暴增 ==================== -->
+            <section id="tab-turnover" class="tab-panel" role="tabpanel">
+                <div class="stats-grid">
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">行情基準日</span>
+                        <div class="stat-value" id="to-date">-</div>
+                        <span class="stat-sub" id="to-market-count">上市櫃全市場</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">高周轉率上榜</span>
+                        <div class="stat-value" id="to-cnt-turnover">-</div>
+                        <span class="stat-sub">門檻 ≥ 0.5%</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">5日量暴增上榜</span>
+                        <div class="stat-value" id="to-cnt-surge">-</div>
+                        <span class="stat-sub">門檻 ≥ 1.8x</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <span class="stat-label">法人＋量強勢股</span>
+                        <div class="stat-value" id="to-cnt-inst">-</div>
+                        <span class="stat-sub">合買 ∩ (高周轉 / 量暴增)</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel controls-panel">
+                    <div class="control-row">
+                        <span class="control-label">榜單切換</span>
+                        <div class="button-group" id="to-subtabs">
+                            <button class="subtab-btn active" data-sub="turnover">🔥 高周轉率排行</button>
+                            <button class="subtab-btn" data-sub="vol_surge">📊 成交量暴增 (5日)</button>
+                            <button class="subtab-btn" data-sub="inst_combined">⭐ 法人＋量強勢股</button>
+                            <button class="subtab-btn" data-sub="multi_period">📈 多周期量增 (10~60日)</button>
+                        </div>
+                    </div>
+                    <div class="control-row filter-row">
+                        <input type="search" id="to-search" class="text-input" placeholder="搜尋股票代號或名稱...">
+                        <select id="to-market-filter" class="select-input">
+                            <option value="">全部市場（上市＋上櫃）</option>
+                            <option value="上市">僅看上市</option>
+                            <option value="上櫃">僅看上櫃</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="glass-panel table-panel">
+                    <div class="table-header">
+                        <h2 id="to-table-title">🔥 高周轉率排行</h2>
+                        <span class="hint-text">點表頭可排序 · 點股票名稱看 Yahoo 股市</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="to-table">
+                            <thead id="to-table-head"></thead>
+                            <tbody id="to-table-body">
+                                <tr><td colspan="8" class="empty-cell">資料載入中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>
+                資料來源：臺灣證券交易所 (TWSE)、櫃買中心 (TPEx)、Yahoo Finance ·
+                最後建置：<span id="footer-updated">-</span>
+            </p>
+            <p class="disclaimer">本網站僅供研究與資訊整理參考，不構成任何投資建議。</p>
+        </footer>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
